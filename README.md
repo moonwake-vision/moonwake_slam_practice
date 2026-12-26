@@ -104,4 +104,6 @@ export ROS_LOCALHOST_ONLY=1
 ros2 launch moonwake_sim navigation.launch.py
 ```
 
-订阅训练域 43 的 `/challenge/goals` 获取 `world` 坐标系中的剩余球心位置。距球心 0.50 m 内连续停车 2 个仿真秒即可完成一个目标。第一关完成后原地进入双目标关，访问顺序自选。详见 [M1 任务、坐标约定与复验](docs/m1_navigation.md)。
+订阅训练域 43 的 `/challenge/goals` 获取剩余球心的绝对坐标（米）。**`world` 原点是第一阶段启动时机器人底盘中心在地面的投影。** 以当时的车头为准，正前方为 +X，左侧为 +Y，竖直向上为 +Z。第二阶段随机出生或转向后，原点和坐标轴保持固定。见 [坐标系俯视图与地图对齐方法](docs/m1_navigation.md#目标与坐标)。
+
+距球心 0.50 m 内连续停车 2 个仿真秒即可完成一个目标。第一关完成后原地进入双目标关，访问顺序自选。详见 [M1 任务与复验](docs/m1_navigation.md)。
