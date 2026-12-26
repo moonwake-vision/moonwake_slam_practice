@@ -2,6 +2,9 @@ cmake_minimum_required(VERSION 3.8)
 project(moonwake_sim)
 
 find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+ament_python_install_package(moonwake_challenge)
+install(PROGRAMS scripts/challenge DESTINATION lib/${PROJECT_NAME})
 find_package(ament_index_cpp REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(nlohmann_json REQUIRED)
@@ -30,12 +33,17 @@ foreach(executable ros_interface verify_sensors)
   endif()
 endforeach()
 
-install(DIRECTORY launch DESTINATION share/${PROJECT_NAME} FILES_MATCHING PATTERN "*.xml")
-install(DIRECTORY worlds models DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY launch DESTINATION share/${PROJECT_NAME} FILES_MATCHING PATTERN "*.xml" PATTERN "*.launch.py")
+install(DIRECTORY worlds models rviz DESTINATION share/${PROJECT_NAME})
 install(TARGETS ros_interface verify_sensors
   DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)
+  add_test(NAME navigation_challenge
+    COMMAND "${Python3_EXECUTABLE}" tools/test_challenge.py)
+  set_tests_properties(navigation_challenge PROPERTIES
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    ENVIRONMENT "PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}")
   find_package(mvsim-simulator REQUIRED)
   add_executable(check_contacts tools/check_contacts.cpp)
   target_compile_features(check_contacts PRIVATE cxx_std_17)

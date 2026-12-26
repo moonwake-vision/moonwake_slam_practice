@@ -3,3 +3,4 @@ install/
 log/
 .vscode/
 runs/
+__pycache__/

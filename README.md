@@ -22,7 +22,7 @@ docs/        宿主机复验记录
 
 ```bash
 sudo apt install git build-essential pkg-config python3-colcon-common-extensions \
-  libtinyxml2-dev nlohmann-json3-dev ros-humble-ros-base ros-humble-launch-xml ros-humble-mvsim
+  libtinyxml2-dev nlohmann-json3-dev python3-protobuf ros-humble-ament-cmake-python ros-humble-ros-base ros-humble-launch-xml ros-humble-mvsim
 git clone https://github.com/moonwake-vision/moonwake_slam_practice.git
 cd moonwake_slam_practice
 source /opt/ros/humble/setup.bash
@@ -94,3 +94,14 @@ C++ 节点可用 `rclcpp::SensorDataQoS()` 订阅点云和 IMU，用可靠、`tr
 3. 从空地图出发，选择一段含直行和转弯的路线。先实现轨迹估计和局部建图，保存点云地图及机器人轨迹，方便用同一路线重复检查。
 
 维护者可使用 [M0 复验记录](docs/m0.md) 检查软件渲染、点云、IMU 和录包。
+
+## 第二阶段 · 自建地图自主导航
+
+继续使用走廊 A。队员在自己的工程中加载已保存的地图，自主重定位、规划和控制。按上文重新构建并加载环境后，单独启动导航挑战。
+
+```bash
+export ROS_LOCALHOST_ONLY=1
+ros2 launch moonwake_sim navigation.launch.py
+```
+
+订阅训练域 43 的 `/challenge/goals` 获取 `world` 坐标系中的剩余球心位置。距球心 0.50 m 内连续停车 2 个仿真秒即可完成一个目标。第一关完成后原地进入双目标关，访问顺序自选。详见 [M1 任务、坐标约定与复验](docs/m1_navigation.md)。
